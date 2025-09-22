@@ -42,6 +42,9 @@ const baselineIds = new Map([
  * @returns {string} The encoded baseline status and year.
  */
 function encodeBaselineStatus(status, year) {
+  if (typeof year === "string" && /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(year)) {
+    return `${status}:${year}`;
+  }
   return `${status}:${year || ""}`;
 }
 

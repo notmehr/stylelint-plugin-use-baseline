@@ -375,16 +375,17 @@ class BaselineAvailability {
   /**
    * @param {string | number} availability The required level of feature availability.
    */
-  constructor(availability = "widely") {
-    this.availability = availability;
-
-    if (typeof availability === "number") {
-      this.#baselineYear = availability;
-    } else {
-      this.#baselineStatus =
-        availability === "widely" ? BASELINE_HIGH : BASELINE_LOW;
+    constructor(availability = "widely") {
+        this.availability = availability;
+        if (typeof availability === "number") {
+            this.#baselineYear = availability;
+        } else if (typeof availability === "string" && /^d{4}(?:-d{2})?(?:-d{2})?$/.test(availability)) {
+            // Accept YYYY, YYYY-MM, or YYYY-MM-DD formats by extracting the year portion
+            this.#baselineYear = parseInt(availability.split("-")[0], 10);
+        } else {
+            this.#baselineStatus = availability === "widely" ? BASELINE_HIGH : BASELINE_LOW;
+        }
     }
-  }
 
   /**
    * Determines whether a feature meets the required availability.
